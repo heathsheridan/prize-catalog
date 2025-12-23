@@ -90,3 +90,4 @@ The project includes 8 sample prizes:
 Internal PoC for People's Postcode Lottery UK
 
 
+# prize-catalog
