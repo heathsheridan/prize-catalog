@@ -1,0 +1,198 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Prize Catalogue Data Model",
+  "description": "Full data model schema for Prize Catalogue PoC",
+  "type": "object",
+  "properties": {
+    "prizes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/prize"
+      }
+    }
+  },
+  "definitions": {
+    "prize": {
+      "type": "object",
+      "required": ["id", "name", "description", "category", "type", "drawLevel", "valuePerWin", "currency", "version"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the prize"
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name of the prize"
+        },
+        "description": {
+          "type": "string",
+          "description": "Detailed description of the prize"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["high_value", "standard_recurring", "low_value", "special_campaign"],
+          "description": "Organizational category"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["main", "abstract_main", "inclusive_derived", "exclusive_derived", "filtered"],
+          "description": "Prize type in FTTTF hierarchy"
+        },
+        "drawLevel": {
+          "type": "string",
+          "enum": ["ticket", "postcode", "sector", "district", "area"],
+          "description": "Draw level (mask system hierarchy)"
+        },
+        "valuePerWin": {
+          "type": "number",
+          "description": "Value per win in currency units"
+        },
+        "currency": {
+          "type": "string",
+          "default": "GBP",
+          "description": "Currency code"
+        },
+        "prizeInKind": {
+          "type": "boolean",
+          "default": false,
+          "description": "Whether prize is in-kind (physical) rather than cash"
+        },
+        "manualCommunication": {
+          "type": "boolean",
+          "default": false,
+          "description": "Requires manual communication channel"
+        },
+        "addToReport": {
+          "type": "boolean",
+          "default": true,
+          "description": "Include in reporting"
+        },
+        "unique": {
+          "type": "boolean",
+          "default": false,
+          "description": "Can same entity win multiple times"
+        },
+        "divisible": {
+          "type": "boolean",
+          "default": false,
+          "description": "Prize split among winners"
+        },
+        "loyaltyShares": {
+          "type": "number",
+          "description": "Loyalty shares (only when divisible=true)"
+        },
+        "redistribute": {
+          "type": "boolean",
+          "default": false,
+          "description": "Prize cap redistribution"
+        },
+        "stopCondition": {
+          "type": "string",
+          "description": "Stop condition logic"
+        },
+        "etpEligible": {
+          "type": "boolean",
+          "default": false,
+          "description": "Can be used to distribute surplus funds (ETP)"
+        },
+        "verificationRequired": {
+          "type": "boolean",
+          "default": false,
+          "description": "Requires verification at £15k threshold per player per draw"
+        },
+        "insuranceEligible": {
+          "type": "boolean",
+          "default": false,
+          "description": "Prize can be insured (decision made per-draw)"
+        },
+        "canBeUsedAsGift": {
+          "type": "boolean",
+          "default": false,
+          "description": "Can be awarded outside draw context (loyalty, incentives)"
+        },
+        "drivesHighCEContact": {
+          "type": "boolean",
+          "default": false,
+          "description": "Expect elevated customer service contact volumes"
+        },
+        "parentId": {
+          "type": "string",
+          "description": "ID of parent prize (for derived/filtered prizes)"
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/prize"
+          },
+          "description": "Child prizes (derived or filtered)"
+        },
+        "variants": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Prize variants (e.g., Saturday/Sunday)"
+        },
+        "version": {
+          "type": "string",
+          "description": "Current version (e.g., '1.0', '2.0')"
+        },
+        "versionHistory": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/versionEntry"
+          },
+          "description": "Audit trail of changes"
+        },
+        "schedulingDefaults": {
+          "type": "object",
+          "properties": {
+            "typicalDays": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Typical days of week (e.g., ['Saturday', 'Sunday'])"
+            },
+            "typicalTime": {
+              "type": "string",
+              "description": "Typical time of day"
+            }
+          }
+        },
+        "owner": {
+          "type": "string",
+          "description": "Prize owner (e.g., 'Finance', 'Operations')"
+        }
+      }
+    },
+    "versionEntry": {
+      "type": "object",
+      "required": ["version", "date", "changes"],
+      "properties": {
+        "version": {
+          "type": "string",
+          "description": "Version number"
+        },
+        "date": {
+          "type": "string",
+          "format": "date",
+          "description": "Date of change"
+        },
+        "changes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "List of changes in this version"
+        },
+        "changedBy": {
+          "type": "string",
+          "description": "Person or team who made the change"
+        }
+      }
+    }
+  }
+}
+
+

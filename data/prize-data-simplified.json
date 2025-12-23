@@ -1,0 +1,143 @@
+{
+  "prizes": [
+    {
+      "id": "millionaire-street-v1",
+      "name": "Millionaire Street Prize",
+      "category": "high_value",
+      "status": "active",
+      "version": "1.0",
+      "display": {
+        "icon": "star-gold",
+        "display_value": "£3,000,000",
+        "description_short": "£1.5M for your street, £1.5M for your sector"
+      },
+      "configuration": {
+        "draw_level": "ticket",
+        "unique": true,
+        "divisible": false,
+        "etp_eligible": false
+      },
+      "children": [
+        {
+          "name": "Postcode Winners",
+          "value": 1500000,
+          "draw_level": "postcode_full"
+        },
+        {
+          "name": "Sector Winners",
+          "value": 1500000,
+          "draw_level": "postcode_sector"
+        }
+      ],
+      "verification_required": true,
+      "operational_flags": {
+        "can_be_used_as_gift": false,
+        "drives_high_ce_contact": true,
+        "typical_contact_volume": "Very high - major prize announcement"
+      }
+    },
+    {
+      "id": "street-prize-30k-v2",
+      "name": "£30,000 Street Prize",
+      "category": "standard_recurring",
+      "status": "active",
+      "version": "2.0",
+      "display": {
+        "icon": "cash-red",
+        "display_value": "£30,000",
+        "description_short": "Win £30k split among all tickets on your street"
+      },
+      "configuration": {
+        "draw_level": "postcode_full",
+        "unique": false,
+        "divisible": true,
+        "etp_eligible": false
+      },
+      "variants": ["Saturday", "Sunday"],
+      "verification_required": true,
+      "operational_flags": {
+        "can_be_used_as_gift": false,
+        "drives_high_ce_contact": false
+      }
+    },
+    {
+      "id": "daily-sat-10",
+      "name": "£10 Saturday Daily Prize",
+      "category": "low_value_cash",
+      "status": "active",
+      "version": "1.0",
+      "display": {
+        "icon": "cash-blue",
+        "display_value": "£10",
+        "description_short": "Small daily cash prize"
+      },
+      "configuration": {
+        "draw_level": "postcode_full",
+        "unique": false,
+        "divisible": true,
+        "etp_eligible": true
+      },
+      "verification_required": false,
+      "operational_flags": {
+        "can_be_used_as_gift": true,
+        "drives_high_ce_contact": false
+      }
+    },
+    {
+      "id": "letterbox-prizes-v1",
+      "name": "Letterbox Prizes",
+      "category": "low_value_prize_in_kind",
+      "status": "active",
+      "version": "1.0",
+      "display": {
+        "icon": "gift-blue",
+        "display_value": "£15",
+        "description_short": "Small prizes delivered to your door"
+      },
+      "configuration": {
+        "draw_level": "ticket",
+        "unique": false,
+        "divisible": false,
+        "etp_eligible": true
+      },
+      "verification_required": false,
+      "operational_flags": {
+        "can_be_used_as_gift": true,
+        "drives_high_ce_contact": true,
+        "typical_contact_volume": "300+ calls - delivery issues"
+      }
+    }
+  ],
+  "categories": [
+    {
+      "id": "high_value",
+      "name": "High Value",
+      "color": "yellow",
+      "icon": "star-gold"
+    },
+    {
+      "id": "standard_recurring",
+      "name": "Standard Recurring",
+      "color": "red",
+      "icon": "cash-red"
+    },
+    {
+      "id": "low_value_cash",
+      "name": "Low Value Cash",
+      "color": "blue",
+      "icon": "cash-blue"
+    },
+    {
+      "id": "low_value_prize_in_kind",
+      "name": "Low Value Prize-in-Kind",
+      "color": "blue",
+      "icon": "gift-blue"
+    },
+    {
+      "id": "special_campaign",
+      "name": "Special Campaign",
+      "color": "green",
+      "icon": "gift-green"
+    }
+  ]
+}
