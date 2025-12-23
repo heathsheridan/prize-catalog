@@ -499,7 +499,7 @@ export function UpdatePrizeForm({
                     ⚠️ A prize with the same value already exists:
                   </p>
                   <p className="text-sm text-yellow-700 mb-3">
-                    "{duplicateWarning.existingPrize?.name}" ({duplicateWarning.existingPrize?.display.display_value})
+                    {duplicateWarning.existingPrize?.name} ({duplicateWarning.existingPrize?.display.display_value})
                   </p>
                   <div className="flex gap-2">
                     <button
